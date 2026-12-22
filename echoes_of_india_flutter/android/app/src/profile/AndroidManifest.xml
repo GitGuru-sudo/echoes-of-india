@@ -4,4 +4,7 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Profile builds also talk to the local Serverpod API over plain HTTP
+         during development. Release builds keep Android's default. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

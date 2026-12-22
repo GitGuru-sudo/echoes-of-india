@@ -324,10 +324,80 @@ Restart the server if it was already running without a `web/app` directory. With
 
 The Flutter app is written for mobile as well as web, and the platform manifests are configured:
 
-- **Android** (`echoes_of_india_flutter/android/app/src/main/AndroidManifest.xml`): `INTERNET`, `ACCESS_FINE_LOCATION`, and `ACCESS_COARSE_LOCATION` permissions; app label "Echoes of India".
+- **Android** (`echoes_of_india_flutter/android/app/src/main/AndroidManifest.xml`): `INTERNET`, `ACCESS_FINE_LOCATION`, and `ACCESS_COARSE_LOCATION` permissions; app label "Echoes of India". Debug and profile builds also allow cleartext HTTP so they can reach a local Serverpod API; release builds keep Android's default and require HTTPS.
 - **iOS** (`echoes_of_india_flutter/ios/Runner/Info.plist`): `NSLocationWhenInUseUsageDescription`, `NSPhotoLibraryUsageDescription`, `NSCameraUsageDescription`.
 
-Point `echoes_of_india_flutter/assets/config.json` at your machine's API URL (for the Android emulator, `http://10.0.2.2:8085`) and run with `flutter run`. Building a signed mobile release needs your own platform toolchain and signing setup, which is not included in this repository.
+Building a signed mobile release needs your own platform toolchain and signing setup, which is not included in this repository.
+
+#### Run on an Android phone over USB (recommended, e.g. a Pixel)
+
+This reaches the API on your laptop through the USB cable, so you do not need to edit the API URL or open firewall ports.
+
+**One-time laptop prerequisites (Android toolchain):**
+
+1. Install [Android Studio](https://developer.android.com/studio) (it provides the Android SDK and the JDK Gradle uses).
+2. In Android Studio open **Settings → Languages & Frameworks → Android SDK → SDK Tools** and install **Android SDK Command-line Tools (latest)**, **Android SDK Platform-Tools**, and a recent **Android SDK Platform** (API 36).
+3. Accept the licences and check the toolchain:
+   ```bash
+   flutter doctor --android-licenses
+   flutter doctor
+   ```
+   The **Android toolchain** line should now be green. On Windows, if the phone is not detected in the next step, install the **Google USB Driver** from the same SDK Tools page.
+
+**One-time phone prerequisites:**
+
+1. On the phone open **Settings → About phone** and tap **Build number** seven times to unlock Developer options.
+2. In **Settings → System → Developer options**, turn on **USB debugging**.
+3. Connect the phone with a USB **data** cable and tap **Allow** on the "Allow USB debugging?" prompt (tick "Always allow from this computer").
+4. Confirm the laptop sees it as `device` (not `unauthorized` or `offline`):
+   ```bash
+   adb devices
+   ```
+   If `adb` is not on your `PATH`, use the copy in your Android SDK, for example `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe` on Windows or `~/Android/Sdk/platform-tools/adb` on Linux.
+
+**Run it:**
+
+Terminal 1 — start the backend from the repo root and keep it open:
+
+```bash
+cd echoes_of_india_server
+serverpod start
+```
+
+Terminal 2 — forward the API port over USB and launch the app on the phone:
+
+```bash
+adb reverse tcp:8085 tcp:8085
+cd echoes_of_india_flutter
+flutter devices                    # copy the phone's device id
+flutter run -d <device-id>
+```
+
+How it connects: the Android app reads the bundled `assets/config.json` (`http://localhost:8085`), and `adb reverse` forwards the phone's `localhost:8085` to your laptop's API. Run `adb reverse tcp:8085 tcp:8085` again after reconnecting the phone.
+
+- Use a normal debug `flutter run` as shown. The sign-in one-time code is printed in Terminal 1 (the server terminal).
+- On first launch, allow location access when prompted. The demo stories are in Delhi, so if you are elsewhere open the story list (Discover → list view) and use **Simulate Walk** to trigger a story.
+- API calls travel over USB; the phone still uses its own mobile data or Wi-Fi for OpenStreetMap tiles and story photos.
+
+#### Pixel emulator instead of a physical phone
+
+Create a Pixel virtual device in Android Studio's **Device Manager** and start it, then in Terminal 2:
+
+```bash
+adb reverse tcp:8085 tcp:8085
+cd echoes_of_india_flutter
+flutter run -d emulator-5554    # or the id shown by `flutter devices`
+```
+
+`adb reverse` works on emulators too, so the bundled `localhost:8085` config needs no change. Without it, pass `--dart-define=SERVER_URL=http://10.0.2.2:8085` (the emulator's address for the host machine).
+
+#### Same Wi-Fi instead of USB (optional)
+
+If the phone and laptop are on the same network, pass `--dart-define=SERVER_URL=http://<laptop-lan-ip>:8085` to `flutter run`, allow port 8085 through the laptop firewall (private networks), and, for story photos to load, temporarily set `apiServer.publicHost` in `echoes_of_india_server/config/development.yaml` to the laptop's LAN IP. USB with `adb reverse` avoids all of this.
+
+#### iOS
+
+Point `echoes_of_india_flutter/assets/config.json` at your Mac's API URL (for example `http://localhost:8085`, or a LAN IP for a physical iPhone) and run with `flutter run` from a Mac with Xcode installed.
 
 ---
 
