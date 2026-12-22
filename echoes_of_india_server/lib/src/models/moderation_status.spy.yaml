@@ -1,0 +1,7 @@
+enum: ModerationStatus
+serialized: byName
+
+values:
+  - pending
+  - approved
+  - rejected

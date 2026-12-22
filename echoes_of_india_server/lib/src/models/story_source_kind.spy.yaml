@@ -1,0 +1,9 @@
+enum: StorySourceKind
+serialized: byName
+
+values:
+  - historicalRecord
+  - publication
+  - oralTradition
+  - personalMemory
+  - illustrativeDemo

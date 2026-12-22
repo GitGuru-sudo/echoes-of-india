@@ -1,0 +1,7 @@
+enum: StoryContentType
+serialized: byName
+
+values:
+  - historicalReference
+  - folklore
+  - communityMemory

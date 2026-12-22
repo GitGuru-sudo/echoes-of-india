@@ -1,0 +1,24 @@
+### A story as sent by a contributor. The server validates it, finds or
+### creates the matching place, and files the story for moderation.
+class: StorySubmission
+fields:
+  placeTitle: String
+  neighborhood: String?
+  city: String
+  placeDescription: String?
+  latitude: double
+  longitude: double
+  category: PlaceCategory
+  title: String
+  excerpt: String
+  narrative: String
+  eraLabel: String?
+  contentType: StoryContentType
+  sourceKind: StorySourceKind
+  sourceTitle: String?
+  sourceUrl: String?
+  sourceAttribution: String
+  sourceNote: String?
+  contributorName: String
+  permissionBasis: PermissionBasis
+  permissionStatementVersion: String?

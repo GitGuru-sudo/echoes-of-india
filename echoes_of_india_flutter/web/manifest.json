@@ -1,0 +1,35 @@
+{
+    "name": "Echoes of India",
+    "short_name": "Echoes",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#F4EEE2",
+    "theme_color": "#1C1F24",
+    "description": "Location-based heritage discovery and storytelling. Stories hidden in the place you stand, each shown with its source, review status and permission.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

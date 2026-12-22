@@ -1,0 +1,27 @@
+emailIdp:
+  - startOtpLogin:
+  - verifyOtpLoginCode:
+  - finishOtpLogin:
+  - finishOtpRegistration:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+  - hasAccount:
+jwtRefresh:
+  - refreshAccessToken:
+moderation:
+  - listQueue:
+  - approveStory:
+  - rejectStory:
+contribution:
+  - submitStory:
+  - mySubmissions:
+story:
+  - listPublicStories:
+  - getStory:
+  - nearbyStories:
+  - photoUrls:

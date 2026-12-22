@@ -1,0 +1,10 @@
+enum: PlaceCategory
+serialized: byName
+
+values:
+  - heritage
+  - markets
+  - food
+  - crafts
+  - streets
+  - community

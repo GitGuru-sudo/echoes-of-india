@@ -1,0 +1,4 @@
+### Raised when a submitted story or a moderation action fails validation.
+exception: StoryValidationException
+fields:
+  message: String

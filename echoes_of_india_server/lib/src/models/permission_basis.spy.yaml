@@ -1,0 +1,8 @@
+enum: PermissionBasis
+serialized: byName
+
+values:
+  - contributorGranted
+  - rightsHolderGranted
+  - publicDomain
+  - unclear

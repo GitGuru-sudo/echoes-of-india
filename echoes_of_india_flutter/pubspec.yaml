@@ -1,0 +1,55 @@
+name: echoes_of_india
+description: "Echoes of India - stories hidden in the place you stand."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '^3.12.2'
+  flutter: '^3.44.4'
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  cached_network_image: ^3.4.1
+  connectivity_plus: ^6.1.5
+  flutter_map: ^8.4.0
+  flutter_riverpod: ^2.6.1
+  geolocator: ^14.2.0
+  image_picker: ^1.2.4
+  latlong2: ^0.10.1
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  echoes_of_india_client:
+    path: ../echoes_of_india_client
+  serverpod_flutter: 4.2.0
+  serverpod_auth_idp_flutter: 4.2.0
+
+dev_dependencies:
+  flutter_driver:
+    sdk: flutter
+  flutter_lints: '>=3.0.0 <7.0.0'
+  flutter_test:
+    sdk: flutter
+
+dependency_overrides:
+  flutter_secure_storage: ^10.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/config.json
+
+  fonts:
+    - family: CormorantGaramond
+      fonts:
+        - asset: assets/fonts/CormorantGaramond.ttf
+        - asset: assets/fonts/CormorantGaramond-Italic.ttf
+          style: italic
+    - family: Outfit
+      fonts:
+        - asset: assets/fonts/Outfit.ttf

@@ -1,0 +1,19 @@
+class: Place
+table: place
+
+fields:
+  title: String
+  neighborhood: String?
+  city: String
+  description: String
+  latitude: double
+  longitude: double
+  category: PlaceCategory, default=heritage
+  isCuratedDemo: bool, default=false
+  createdAt: DateTime
+
+indexes:
+  place_latitude_idx:
+    fields: latitude
+  place_longitude_idx:
+    fields: longitude

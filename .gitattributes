@@ -1,0 +1,13 @@
+# Normalise text files to LF in the repository so the project behaves the same
+# when checked out on Windows and on Linux/macOS.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary

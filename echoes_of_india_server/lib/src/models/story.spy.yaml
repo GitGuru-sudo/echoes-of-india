@@ -1,0 +1,34 @@
+class: Story
+table: story
+
+fields:
+  place: Place?, relation(onDelete=Restrict)
+  title: String
+  excerpt: String
+  narrative: String
+  eraLabel: String?
+  photoStorageKey: String?
+  photoMimeType: String?
+  contentType: StoryContentType
+  sourceKind: StorySourceKind
+  sourceTitle: String?
+  sourceUrl: String?
+  sourceAttribution: String
+  sourceNote: String?
+  contributorName: String
+  permissionBasis: PermissionBasis, default=unclear
+  permissionGranted: bool, default=false
+  permissionGrantedAt: DateTime?
+  permissionStatementVersion: String?
+  moderationStatus: ModerationStatus, default=pending
+  submittedAt: DateTime
+  reviewedAt: DateTime?
+  reviewerNotes: String?
+  submitterUserId: String?
+  isCuratedDemo: bool, default=false
+
+indexes:
+  story_place_status_idx:
+    fields: placeId, moderationStatus
+  story_status_permission_submitted_idx:
+    fields: moderationStatus, permissionGranted, submittedAt
